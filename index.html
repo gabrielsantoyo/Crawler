@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10131b" />
+  <meta name="description" content="An offline-first idle dungeon expedition RPG." />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <title>CRAWLER — The Buried Dungeon</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">C</div><div><div class="eyebrow">THE DUNGEON CRAWL</div><div class="brand-name">CRAWLER</div></div></div>
+      <div class="floor-chip"><span class="pulse"></span> FLOOR 01 <b>·</b> THE BURIED DUNGEON</div>
+      <div class="top-stats"><span>◈ <b id="gold">0</b></span><span>✦ <b id="level">1</b></span></div>
+    </header>
+    <main class="layout">
+      <aside class="sidebar panel">
+        <div class="section-label">YOUR CRAWLER</div>
+        <div class="player-card"><div class="avatar">✦</div><div><strong>New Crawler</strong><small>Soldier · Level 1</small></div><span class="online-dot"></span></div>
+        <div class="vitals"><div><span>HP</span><b>100 / 100</b></div><div class="bar"><i style="width:100%"></i></div><div><span>MP</span><b>35 / 35</b></div><div class="bar mana"><i style="width:100%"></i></div></div>
+        <div class="section-label spaced">PARTY <span id="party-count">3 / 6</span></div>
+        <div id="party-list" class="party-list"></div>
+        <div class="section-label spaced">EXPEDITION</div>
+        <div id="expedition-card" class="expedition-card"><div class="empty-state">No active expedition.<br><small>Select a discovered location.</small></div></div>
+        <button id="recall-btn" class="button secondary full" disabled>↩ Recall party</button>
+      </aside>
+
+      <section class="main-column">
+        <section class="panel map-panel">
+          <div class="panel-heading"><div><div class="section-label">FLOOR EXPLORATION</div><h1>The Buried Dungeon</h1><p>Chart the halls. Discover rooms. Secure your routes.</p></div><div class="map-tools"><span class="legend"><i class="dot unknown"></i> Unknown</span><span class="legend"><i class="dot known"></i> Discovered</span><span class="legend"><i class="dot safe"></i> Secured</span></div></div>
+          <div class="map-wrap"><div id="dungeon-map" class="dungeon-map" aria-label="Dungeon grid map"></div></div>
+          <div class="map-footer"><span id="map-coords">SECTOR 00 · 00</span><span id="explored-count">0 tiles revealed</span><span>10,000 × 10,000 world scale</span></div>
+        </section>
+
+        <section class="panel location-panel">
+          <div class="location-head"><div><div class="section-label">SELECTED LOCATION</div><h2 id="location-name">Arrival Chamber</h2><p id="location-desc">Your first safe room. The dungeon begins beyond its sealed gate.</p></div><span id="location-status" class="status-pill secured">SAFE ROOM</span></div>
+          <div class="location-details" id="location-details"><div class="detail"><small>TYPE</small><b>Safe room</b></div><div class="detail"><small>THREAT</small><b>None</b></div><div class="detail"><small>DISCOVERY</small><b>Complete</b></div></div>
+          <div class="actions-row" id="location-actions"><button class="button primary" id="explore-btn">⌖ Explore nearby</button><button class="button secondary" id="secure-btn" disabled>⚒ Secure route</button></div>
+          <div id="activity-log" class="activity-log"><div class="log-line"><span>19:00</span> You enter the Arrival Chamber. Your run begins.</div></div>
+        </section>
+
+        <section class="panel production-panel">
+          <div class="panel-heading compact"><div><div class="section-label">SAFE ROOM OPERATIONS</div><h2>Processing & supplies</h2></div><span class="status-pill">HEADQUARTERS</span></div>
+          <div class="production-grid">
+            <div class="production-card"><div class="prod-icon">♨</div><div><b>Water purifier</b><small>Raw water → Clean water</small></div><button id="purify-btn" class="button tiny">Process 1</button></div>
+            <div class="production-card"><div class="prod-icon">⚒</div><div><b>Salvage bench</b><small>Scrap → Components</small></div><button id="salvage-btn" class="button tiny">Process 3</button></div>
+            <div class="production-card"><div class="prod-icon">♨</div><div><b>Field kitchen</b><small>Raw meat → Rations</small></div><button id="cook-btn" class="button tiny">Cook 1</button></div>
+          </div>
+          <div class="inventory-strip" id="inventory-strip"></div>
+        </section>
+      </section>
+
+      <aside class="right-column">
+        <section class="panel dispatch-panel"><div class="section-label">EXPEDITION PLANNER</div><h2>Send a team</h2><p class="muted">More party members improve gathering speed, carrying capacity, discovery and protection.</p>
+          <label class="field-label" for="activity-select">ACTIVITY</label><select id="activity-select"><option value="explore">Explore unknown halls</option><option value="scavenge">Scavenge room</option><option value="mine">Mine ore deposit</option><option value="collect-water">Collect raw water</option><option value="hunt">Hunt creatures</option><option value="secure">Secure discovered route</option></select>
+          <label class="field-label" for="team-size">PARTY ASSIGNMENT <b id="team-value">3 members</b></label><input id="team-size" type="range" min="1" max="3" value="3" />
+          <div class="team-quick"><span>1</span><span>2</span><span>3</span></div>
+          <div class="dispatch-summary" id="dispatch-summary">Choose a discovered room or explore into the unknown.</div>
+          <button id="dispatch-btn" class="button primary full" disabled>Dispatch expedition <span>→</span></button>
+        </section>
+        <section class="panel inventory-panel"><div class="section-label">CARRIED SUPPLIES</div><h2>Inventory</h2><div id="inventory-list" class="inventory-list"></div></section>
+        <section class="panel network-panel"><div class="section-label">SAFE ROOM NETWORK</div><h2>Known hubs</h2><div id="safe-room-list" class="safe-room-list"></div><small class="muted">Automatic pathfinding selects the most efficient operational hub.</small></section>
+      </aside>
+    </main>
+    <nav class="mobile-nav"><button class="active">⌖<span>Explore</span></button><button>⚔<span>Combat</span></button><button>♟<span>Party</span></button><button>▦<span>Inventory</span></button><button>⌂<span>Base</span></button></nav>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
