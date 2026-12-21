@@ -1,38 +1,176 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171311"><meta name="description" content="Crawler: The Buried Dungeon — a dark fantasy idle dungeon RPG.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>Crawler: The Buried Dungeon</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<title>Crawler · The Buried Dungeon</title>
 </head>
 <body>
-<div class="app-shell">
-<header class="topbar">
-  <div class="brand"><span class="brand-mark">♜</span><span>Crawler <small>THE BURIED DUNGEON</small></span></div>
-  <nav class="main-nav" id="mainNav">
-    <button class="nav-btn active" data-tab="character">♙ <span>Character</span></button><button class="nav-btn" data-tab="inventory">▤ <span>Inventory</span></button><button class="nav-btn" data-tab="skills">♟ <span>Skills</span></button><button class="nav-btn" data-tab="crafting">⚒ <span>Crafting</span></button><button class="nav-btn" data-tab="quests">⚑ <span>Quests</span></button><button class="nav-btn" data-tab="map">▦ <span>Map</span></button><button class="nav-btn" data-tab="party">♧ <span>Party</span></button>
-  </nav>
-  <div class="wallet"><span>🟡 <b id="gold">120</b></span><span>💎 <b id="gems">0</b></span><button class="icon-btn" data-tab="settings" aria-label="Settings">⚙</button></div>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#f4cf8b"/><stop offset=".48" stop-color="#a47851"/><stop offset="1" stop-color="#503747"/></linearGradient>
+ <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#d3d3e2"/><stop offset=".5" stop-color="#797d98"/><stop offset="1" stop-color="#353249"/></linearGradient>
+ <linearGradient id="ember" x2="0" y2="1"><stop stop-color="#ffe49a"/><stop offset=".5" stop-color="#e87748"/><stop offset="1" stop-color="#86354b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#b48ce3" stop-opacity=".46"/><stop offset="1" stop-color="#69458c" stop-opacity="0"/></radialGradient>
+ <symbol id="hero" viewBox="0 0 160 110">
+  <circle cx="80" cy="55" r="53" fill="url(#halo)"/><path d="M33 109 44 84 62 73 98 73 116 84 127 109Z" fill="#573a56" stroke="#b68a77" stroke-width="2"/>
+  <path d="M60 31 69 18 80 13 91 18 100 31 98 58 90 75 80 82 70 75 62 58Z" fill="url(#steel)" stroke="#d0a775" stroke-width="2"/>
+  <path d="M80 14 80 48 66 43 61 32 69 20ZM80 14 91 20 99 32 94 43 80 48Z" fill="url(#metal)"/>
+  <path d="M63 43 77 48 76 56 65 52ZM97 43 83 48 84 56 95 52Z" fill="#171524"/>
+  <path d="m66 47 9 4-8 1Zm28 0-9 4 8 1Z" fill="#c8adff"/>
+  <path d="M80 46 84 59 80 69 76 59Z" fill="url(#metal)"/><path d="M47 83 64 78 75 96 60 103 38 97ZM113 83 96 78 85 96 100 103 122 97Z" fill="url(#metal)" stroke="#50374a" stroke-width="2"/>
+  <path d="m80 86 6 9-6 10-6-10Z" fill="#c6a1ff"/>
+ </symbol>
+ <symbol id="rat" viewBox="0 0 160 110">
+  <circle cx="80" cy="55" r="53" fill="url(#halo)"/><path d="M43 82 Q8 93 16 65 Q20 53 30 62" fill="none" stroke="#a36e78" stroke-width="5" stroke-linecap="round"/>
+  <path d="M36 79 Q29 58 48 42 Q65 25 91 40 L111 48 137 69 125 80 98 85 57 88Z" fill="#655467" stroke="#aa8490" stroke-width="2"/>
+  <path d="M92 46 Q82 17 99 21 Q114 25 106 48ZM75 41 Q61 19 76 20 Q90 24 90 43Z" fill="#9e6e7a" stroke="#c18a91" stroke-width="2"/>
+  <path d="m111 52 11 8-13-2Z" fill="#e9ae68"/><circle cx="136" cy="69" r="4" fill="#382b3b"/>
+  <path d="m49 84-8 9 21-2m28-8-4 10 19-2" fill="none" stroke="#ad7880" stroke-width="4" stroke-linecap="round"/>
+  <path d="m122 71 23-5m-23 9 25 2" stroke="#bba2a3" stroke-width="1.5"/>
+ </symbol>
+ <symbol id="sentry" viewBox="0 0 160 110">
+  <circle cx="80" cy="55" r="53" fill="url(#halo)"/><path d="m39 102 6-28 20-12h30l20 12 6 28Z" fill="url(#steel)" stroke="#af8664" stroke-width="2"/>
+  <path d="m57 29 13-13h20l13 13-5 35-18 13-18-13Z" fill="url(#metal)" stroke="#e1b680" stroke-width="2"/>
+  <path d="m61 39 16 5-2 8-13-5Zm38 0-16 5 2 8 13-5Z" fill="#251d2a"/><path d="m65 43 9 3-8 1Zm30 0-9 3 8 1Z" fill="#ff9560"/>
+  <path d="m80 20 0 43m-10-2 10 8 10-8" fill="none" stroke="#61444a" stroke-width="3"/>
+  <path d="m49 77 19 6-5 17-23-6Zm62 0-19 6 5 17 23-6Z" fill="url(#metal)"/>
+ </symbol>
+ <symbol id="wisp" viewBox="0 0 160 110">
+  <circle cx="80" cy="55" r="53" fill="url(#halo)"/><path d="M79 9 Q94 32 108 39 Q126 57 109 82 Q99 100 79 103 Q47 94 44 70 Q39 52 61 31 Q58 47 68 48 Q77 36 79 9Z" fill="url(#ember)" stroke="#ffd493" stroke-width="2"/>
+  <path d="M80 40 Q102 64 94 81 Q87 95 76 93 Q58 86 62 72 Q68 56 80 40Z" fill="#ffe5a2"/>
+  <path d="m67 66 10 4-9 4Zm26 0-10 4 9 4Z" fill="#713745"/>
+ </symbol>
+ <symbol id="warden" viewBox="0 0 160 110">
+  <circle cx="80" cy="55" r="53" fill="url(#halo)"/><path d="M35 109 45 77 65 66h30l20 11 10 32Z" fill="#543849" stroke="#b88a5c" stroke-width="2"/>
+  <path d="m54 33 12-15 14-5 14 5 12 15-5 35-21 15-21-15Z" fill="url(#metal)" stroke="#e0b377" stroke-width="2"/>
+  <path d="m59 34-9-16 17 8m34 8 9-16-17 8" fill="url(#metal)" stroke="#c69c6e" stroke-width="3"/>
+  <path d="m60 43 16 6-2 7-13-4Zm40 0-16 6 2 7 13-4Z" fill="#261e2d"/><path d="m65 48 8 3-8 1Zm30 0-8 3 8 1Z" fill="#ffab68"/>
+  <path d="m69 66 11-7 11 7-11 10Z" fill="url(#steel)"/><path d="m80 84 8 10-8 12-8-12Z" fill="#e6a564"/>
+ </symbol>
+</defs>
+</svg>
+<div class="app">
+<header class="top">
+ <div class="brand"><span class="crest"><img src="assets/crest.svg" alt=""></span><div><strong>Crawler</strong><small>THE BURIED DUNGEON</small></div></div>
+ <div class="readouts"><span class="gold">● <b id="gold">0</b></span><span class="viewers">◉ <b id="viewers">0</b></span><button id="globalPause" hidden aria-label="Pause current activity">Pause</button></div>
 </header>
+<nav class="tabs" aria-label="Game sections">
+ <button class="selected" data-page="dungeon"><span>♜</span> Character</button><button data-page="inventory"><span>▤</span> Inventory</button><button data-page="skills"><span>✦</span> Skills</button><button data-page="spells"><span>✧</span> Spells</button><button data-page="quests"><span>▣</span> Quests <i id="questReady" class="ready-count" hidden></i></button><button data-page="shop"><span>◈</span> Shop</button><button data-page="upgrades"><span>⚒</span> Upgrades</button><button data-page="progress"><span>◇</span> Progress</button>
+</nav>
 <main>
-<section class="view active" id="view-character">
- <div class="dashboard-grid">
-  <section class="panel hero-panel"><div class="portrait-wrap"><div class="portrait">♙</div><div class="portrait-shade"></div><span class="class-tag" id="classTag">SOLDIER</span></div><div class="hero-info"><div class="eyebrow">DUNGEON CRAWLER · FLOOR 1</div><h1 id="charName">Albedo</h1><div class="level-line">Level <b id="level">1</b> <span class="xp-text">XP <b id="xp">0</b> / <b id="xpNext">100</b></span></div><div class="bar-row"><span>❤️ HP</span><div class="bar red"><i id="hpBar"></i></div><b id="hpText">100 / 100</b></div><div class="bar-row"><span>🔷 Stamina</span><div class="bar blue"><i id="staminaBar"></i></div><b id="staminaText">100 / 100</b></div><div class="bar-row"><span>🍞 Food</span><div class="bar gold"><i id="foodBar"></i></div><b id="foodText">75 / 100</b></div><div class="stat-grid"><div><span>⚔ Attack</span><b id="attack">12</b></div><div><span>🛡 Defense</span><b id="defense">10</b></div><div><span>✧ Magic</span><b id="magic">4</b></div><div><span>⌁ Agility</span><b id="agility">7</b></div><div><span>◉ Sneak</span><b id="sneak">5</b></div></div><button class="gold-button full" id="restBtn">Rest and recover</button></div></section>
-  <section class="panel map-panel"><div class="panel-heading"><h2>♜ Dungeon Map — Floor 1</h2><span class="explore-label">Exploration <b id="exploration">18%</b></span></div><div class="map-viewport"><div class="dungeon-map" id="dungeonMap" aria-label="Dungeon map"></div><div class="map-legend"><span>🔵 Safe Room</span><span>▣ Treasure</span><span>☠ Enemy</span><span>♙ You</span></div></div><div class="map-controls"><button class="direction" data-move="up">▲</button><div><button class="direction" data-move="left">◀</button><button class="direction" data-move="down">▼</button><button class="direction" data-move="right">▶</button></div><span class="muted" id="mapStatus">Select an adjacent tile to explore.</span></div></section>
-  <section class="panel equipment-panel"><div class="panel-heading"><h2>⚔ Equipment</h2><button class="text-button" data-tab="inventory">View all</button></div><div class="equipment-grid" id="equipmentGrid"></div></section>
-  <section class="panel activity-panel"><div class="panel-heading"><h2>♧ Current Activity</h2><span class="status-pill" id="activityStatus">IDLE</span></div><div class="activity-content"><div class="activity-icon">⛏</div><div class="activity-copy"><h3 id="activityName">Explore the dungeon</h3><p id="activityDescription">Choose a nearby passage to begin exploring.</p></div><div class="activity-actions"><button class="gold-button" id="exploreBtn">Explore</button><button class="dark-button" data-tab="quests">View objectives</button></div></div></section>
-  <section class="panel events-panel"><div class="panel-heading"><h2>✦ Recent Events</h2></div><div id="eventList" class="event-list"></div></section>
+<section id="dungeon" class="page dashboard" data-dash-view="map">
+ <div class="dash-switch segments" aria-label="Dashboard panels">
+  <button data-dash="hero">Hero</button><button data-dash="map" class="selected">Map</button><button data-dash="activity">Activity</button><button data-dash="events">Events</button>
+ </div>
+ <div class="dash-left">
+  <section class="panel hero-zone">
+   <div class="portrait"><img src="assets/crawler-portrait.webp" alt="Albedo, the crawler in a torchlit dungeon"></div>
+   <div class="hero-stats">
+    <div class="hero-heading"><small class="eyebrow">CRAWLER</small><h1>Albedo</h1><p id="combatLevel" class="muted"></p></div>
+    <div class="meter-label"><span>♥ HP</span><b id="hpText"></b></div><div class="track hp"><i id="hpBar"></i></div>
+    <div class="meter-label"><span>◆ MP</span><b id="mpText"></b></div><div class="track mp"><i id="mpBar"></i></div>
+    <div class="meter-label"><span>Next attack</span><b id="playerSpeed"></b></div>
+    <div class="timer" id="playerTimer" role="progressbar" aria-label="Player next attack"><i id="playerFill"></i><span id="playerTime"></span></div>
+    <div class="hero-attributes" id="playerStats">
+     <div><span>⚔ Attack</span><b id="attackValue"></b></div>
+     <div><span>◆ Strength</span><b id="strengthValue"></b></div>
+     <div><span>◈ Defence</span><b id="defenceValue"></b></div>
+    </div>
+   </div>
+  </section>
+  <div class="preview-panels">
+   <section class="panel preview"><div class="preview-heading"><h2>Equipment</h2><button data-open-inv="equipped">View</button></div><div id="equippedPreview" class="icon-grid"></div></section>
+   <section class="panel preview"><div class="preview-heading"><h2>Inventory</h2><button data-open-inv="bag">View</button></div><div id="bagPreview" class="icon-grid"></div></section>
+  </div>
+ </div>
+ <section class="panel map-panel">
+  <div class="map-heading"><div><small class="eyebrow" id="floorLabel"></small><h2>Dungeon Map</h2></div><div class="map-actions"><span class="badge" id="mapFloor">Floor 1</span><button id="mapFight" class="primary">Fight</button></div></div>
+  <div class="map-stage"><canvas id="dungeonMap" width="1024" height="640" aria-label="Dungeon room map"></canvas><div class="map-markers" id="mapMarkers"></div></div>
+  <div class="map-legend"><span><i class="legend-dot current"></i> Current room</span><span><i class="legend-dot foe"></i> Enemy</span><span><i class="legend-dot boss"></i> Boss</span><span><i class="legend-dot mini"></i> Mini-boss</span><span id="mapSelection"></span></div>
+  <div class="encounter-strip">
+   <div class="enemy-emblem"><svg viewBox="0 0 160 110" aria-hidden="true"><use id="enemyArt" href="#rat"/></svg></div>
+   <div class="enemy-vitals"><div class="encounter-title"><h2 id="enemyName">Crypt rat</h2><span class="eyebrow">ENCOUNTER</span></div>
+    <div class="vital-pair"><div><div class="meter-label"><span>HP</span><b id="enemyText"></b></div><div class="track hp"><i id="enemyBar"></i></div></div>
+    <div><div class="meter-label"><span>MP</span><b id="enemyMpText"></b></div><div class="track mp"><i id="enemyMpBar"></i></div></div></div>
+    <div class="meter-label"><span>Next attack</span><b id="enemySpeed"></b></div>
+    <div class="timer" id="enemyTimer" role="progressbar" aria-label="Enemy next attack"><i id="enemyFill"></i><span id="enemyTime"></span></div>
+   </div>
+  </div>
+ </section>
+ <section class="panel activity-panel">
+  <div class="activity-heading"><div><small class="eyebrow">CURRENT ACTIVITY</small><h2 id="roomTitle">Crypt Gallery</h2></div><span id="activity" class="badge">IDLE</span></div>
+  <div class="activity-controls">
+   <div class="control-row"><label class="sr-only" for="roomSelect">Encounter</label><select id="roomSelect"></select><button id="fightBtn" class="primary">Fight</button><button id="pauseBtn">Pause</button></div>
+   <div class="combat-options"><label for="styleSelect">Style</label><select id="styleSelect"><option>Balanced</option><option>Attack</option><option>Strength</option><option>Defence</option></select><button data-page="spells">Spellbook</button></div>
+  </div>
+  <p class="muted" id="combatStatus"></p>
+ </section>
+ <section class="panel events-panel"><div class="preview-heading"><h2>Recent Events</h2><button data-open-progress="broadcast">View</button></div><div id="recentEvents" class="recent-events"></div></section>
+</section>
+
+<section id="skills" class="page" hidden>
+ <div class="panel list-panel"><div class="heading"><h1>Skills</h1><span class="badge" id="skillBadge"></span></div>
+ <div class="control-row"><label class="sr-only" for="skillSelect">Skill</label><select id="skillSelect"></select></div>
+ <p class="muted" id="skillInfo"></p><div class="list" id="skillList"></div><div class="pager" id="skillPager"></div></div>
+</section>
+<section id="spells" class="page" hidden>
+ <div class="panel spell-panel">
+  <div class="heading"><h1>Spellbook</h1><span class="badge" id="spellMana"></span></div>
+  <div class="track mp"><i id="spellManaBar"></i></div>
+  <p class="muted">Mana regenerates during all activities. Cast manually during combat or enable automatic casting.</p>
+  <p class="spell-effects" id="spellEffects"></p>
+  <div class="spell-cards" id="spellCards"></div>
+  <p class="muted">Automatic priority is Mend, Arcane Ward, Empower, then Ember Spark. At most one spell is cast per combat action. Mend activates at 55% HP or less.</p>
  </div>
 </section>
-<section class="view" id="view-inventory"><div class="page-heading"><div><div class="eyebrow">YOUR BELONGINGS</div><h1>Inventory & Equipment</h1></div><span class="status-pill" id="itemCount">0 ITEMS</span></div><div class="content-grid"><section class="panel"><h2>Equipment</h2><div id="inventoryEquipment" class="equipment-grid large"></div></section><section class="panel"><h2>Backpack</h2><div id="inventoryItems" class="item-grid"></div></section></div></section>
-<section class="view" id="view-skills"><div class="page-heading"><div><div class="eyebrow">TRAIN AND IMPROVE</div><h1>Skills</h1></div></div><div class="skill-grid" id="skillGrid"></div></section>
-<section class="view" id="view-crafting"><div class="page-heading"><div><div class="eyebrow">MAKE YOUR OWN GEAR</div><h1>Crafting & Processing</h1></div></div><div class="recipe-list" id="recipeList"></div></section>
-<section class="view" id="view-quests"><div class="page-heading"><div><div class="eyebrow">FLOOR 1 · THE BURIED DUNGEON</div><h1>Objectives & Quests</h1></div></div><div class="quest-list" id="questList"></div></section>
-<section class="view" id="view-map"><div class="page-heading"><div><div class="eyebrow">FLOOR 1</div><h1>Dungeon Exploration</h1></div><span class="status-pill" id="mapExploration">18% EXPLORED</span></div><section class="panel full-map-panel"><div class="map-viewport expanded"><div class="dungeon-map" id="fullDungeonMap"></div></div><div class="map-controls"><button class="direction" data-move="up">▲</button><div><button class="direction" data-move="left">◀</button><button class="direction" data-move="down">▼</button><button class="direction" data-move="right">▶</button></div><span class="muted" id="fullMapStatus">Move one tile at a time.</span></div></section></section>
-<section class="view" id="view-party"><div class="page-heading"><div><div class="eyebrow">YOUR CREW</div><h1>Party</h1></div></div><div class="panel party-card"><div class="party-avatar">♙</div><div><h2 id="partyName">Albedo</h2><p id="partyRole">Soldier · Frontline specialist</p><span class="status-pill">ACTIVE CRAWLER</span></div></div><div class="panel recruit-panel"><h2>Recruitment</h2><p>Recruitment opportunities will appear as you discover safe rooms and meet survivors.</p><button class="dark-button" disabled>Recruitment unlocks through exploration</button></div></section>
-<section class="view" id="view-settings"><div class="page-heading"><div><div class="eyebrow">GAME OPTIONS</div><h1>Settings & Saves</h1></div></div><div class="panel settings-card"><h2>Save Management</h2><p>Your progress is saved locally on this device.</p><div class="button-row"><button class="gold-button" id="exportBtn">Export save</button><label class="dark-button file-label">Import save<input type="file" id="importFile" accept="application/json"></label></div><button class="danger-button" id="resetBtn">Reset game</button><p class="muted small">Export a backup before importing or resetting. This prototype stores progress in this browser.</p></div></section>
+<section id="inventory" class="page" hidden>
+ <div class="panel list-panel">
+ <div class="heading"><h1>Inventory</h1><span class="badge" id="capacity"></span></div>
+ <div class="segments" id="invTabs"><button data-inv="bag" class="selected">Backpack</button><button data-inv="equipped">Equipped</button><button data-inv="storage">Storage</button></div>
+ <div id="inventoryFilter" class="filter-note" hidden><span id="filterText"></span><button id="clearFilter">Clear filter</button></div>
+ <div class="list item-grid" id="invList"></div><div class="pager" id="invPager"></div>
+ <div id="equipmentBoard" class="equipment-board" hidden></div>
+ </div>
+ <div class="panel detail" id="itemDetail" hidden></div>
+</section>
+<section id="quests" class="page" hidden>
+ <div class="panel list-panel">
+  <div class="heading"><h1>Quest log</h1><span id="questBadge" class="badge"></span></div>
+  <div class="control-row"><label class="sr-only" for="questFilter">Filter quests</label><select id="questFilter">
+   <option value="active">Active quests</option><option value="ready">Ready to claim</option><option value="complete">Completed</option><option value="all">All quests</option>
+  </select></div>
+  <p class="muted">Optional objectives reward gold. Claim completed quests here.</p>
+  <div class="list" id="questList"></div><div class="pager" id="questPager"></div>
+ </div>
+ <div class="panel detail" id="questDetail" hidden></div>
+</section>
+<section id="shop" class="page" hidden>
+ <div class="panel list-panel"><div class="heading"><h1>Shop</h1><span class="badge">GOLD</span></div>
+ <div class="control-row"><label class="sr-only" for="shopSelect">Shop</label><select id="shopSelect"></select><button id="refreshShop">Refresh · 25g</button></div>
+ <p class="muted" id="shopInfo"></p><div class="list" id="shopList"></div><div class="pager" id="shopPager"></div>
+ </div>
+</section>
+<section id="upgrades" class="page" hidden>
+ <div class="panel list-panel"><div class="heading"><h1>Permanent upgrades</h1></div><p class="muted">Optional improvements purchased with gold.</p>
+ <div class="list" id="upgradeList"></div><div class="pager" id="upgradePager"></div></div>
+</section>
+<section id="progress" class="page" hidden>
+ <div class="panel list-panel"><div class="heading"><h1>Progress</h1></div>
+  <div class="segments progress-tabs" id="progressTabs"><button data-progress="campaign" class="selected">Campaign</button><button data-progress="achievements">Achievements</button><button data-progress="lore">Journal</button><button data-progress="guide">Guide</button><button data-progress="broadcast">Broadcast</button><button data-progress="recap">Recap</button><button data-progress="saves">Saves</button><button data-progress="settings">Settings</button></div>
+  <p class="muted" id="saveMessage" hidden></p>
+  <div class="list" id="progressList"></div><div class="pager" id="progressPager"></div>
+  <div id="progressDetail" class="journal-detail" hidden></div></div>
+ <input id="importSave" type="file" accept=".json,application/json" hidden>
+</section>
 </main>
-<nav class="mobile-nav" id="mobileNav"><button class="active" data-tab="character">♙<small>Hero</small></button><button data-tab="map">▦<small>Map</small></button><button data-tab="skills">♟<small>Skills</small></button><button data-tab="inventory">▤<small>Items</small></button><button data-tab="party">♧<small>Party</small></button><button data-tab="settings">⚙<small>More</small></button></nav>
+<footer class="broadcast"><span class="host-icon">◈</span><div><small>VESPER · HOST</small><p id="hostLine">Broadcast ready.</p></div><button id="recapBtn" hidden>Recap</button></footer>
 </div>
-<div class="toast" id="toast" role="status"></div><script src="js/game.js"></script>
-</body></html>
+<div id="itemTooltip" class="item-tooltip" role="tooltip" hidden></div>
+<script src="js/data.js"></script><script src="js/simulation.js"></script><script src="js/map.js"></script><script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171311"><meta name="description" content="Crawler: The Buried Dungeon — a dark fantasy idle dungeon RPG.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="legacy.css"><title>Crawler: The Buried Dungeon</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">♜</span><span>Crawler <small>THE BURIED DUNGEON</small></span></div>
+  <nav class="main-nav" id="mainNav">
+    <button class="nav-btn active" data-tab="character">♙ <span>Character</span></button><button class="nav-btn" data-tab="inventory">▤ <span>Inventory</span></button><button class="nav-btn" data-tab="skills">♟ <span>Skills</span></button><button class="nav-btn" data-tab="crafting">⚒ <span>Crafting</span></button><button class="nav-btn" data-tab="quests">⚑ <span>Quests</span></button><button class="nav-btn" data-tab="map">▦ <span>Map</span></button><button class="nav-btn" data-tab="party">♧ <span>Party</span></button>
+  </nav>
+  <div class="wallet"><span>🟡 <b id="gold">120</b></span><span>💎 <b id="gems">0</b></span><button class="icon-btn" data-tab="settings" aria-label="Settings">⚙</button></div>
+</header>
+<main>
+<section class="view active" id="view-character">
+ <div class="dashboard-grid">
+  <section class="panel hero-panel"><div class="portrait-wrap"><div class="portrait">♙</div><div class="portrait-shade"></div><span class="class-tag" id="classTag">SOLDIER</span></div><div class="hero-info"><div class="eyebrow">DUNGEON CRAWLER · FLOOR 1</div><h1 id="charName">Albedo</h1><div class="level-line">Level <b id="level">1</b> <span class="xp-text">XP <b id="xp">0</b> / <b id="xpNext">100</b></span></div><div class="bar-row"><span>❤️ HP</span><div class="bar red"><i id="hpBar"></i></div><b id="hpText">100 / 100</b></div><div class="bar-row"><span>🔷 Stamina</span><div class="bar blue"><i id="staminaBar"></i></div><b id="staminaText">100 / 100</b></div><div class="bar-row"><span>🍞 Food</span><div class="bar gold"><i id="foodBar"></i></div><b id="foodText">75 / 100</b></div><div class="stat-grid"><div><span>⚔ Attack</span><b id="attack">12</b></div><div><span>🛡 Defense</span><b id="defense">10</b></div><div><span>✧ Magic</span><b id="magic">4</b></div><div><span>⌁ Agility</span><b id="agility">7</b></div><div><span>◉ Sneak</span><b id="sneak">5</b></div></div><button class="gold-button full" id="restBtn">Rest and recover</button></div></section>
+  <section class="panel map-panel"><div class="panel-heading"><h2>♜ Dungeon Map — Floor 1</h2><span class="explore-label">Exploration <b id="exploration">18%</b></span></div><div class="map-viewport"><div class="dungeon-map" id="dungeonMap" aria-label="Dungeon map"></div><div class="map-legend"><span>🔵 Safe Room</span><span>▣ Treasure</span><span>☠ Enemy</span><span>♙ You</span></div></div><div class="map-controls"><button class="direction" data-move="up">▲</button><div><button class="direction" data-move="left">◀</button><button class="direction" data-move="down">▼</button><button class="direction" data-move="right">▶</button></div><span class="muted" id="mapStatus">Select an adjacent tile to explore.</span></div></section>
+  <section class="panel equipment-panel"><div class="panel-heading"><h2>⚔ Equipment</h2><button class="text-button" data-tab="inventory">View all</button></div><div class="equipment-grid" id="equipmentGrid"></div></section>
+  <section class="panel activity-panel"><div class="panel-heading"><h2>♧ Current Activity</h2><span class="status-pill" id="activityStatus">IDLE</span></div><div class="activity-content"><div class="activity-icon">⛏</div><div class="activity-copy"><h3 id="activityName">Explore the dungeon</h3><p id="activityDescription">Choose a nearby passage to begin exploring.</p></div><div class="activity-actions"><button class="gold-button" id="exploreBtn">Explore</button><button class="dark-button" data-tab="quests">View objectives</button></div></div></section>
+  <section class="panel events-panel"><div class="panel-heading"><h2>✦ Recent Events</h2></div><div id="eventList" class="event-list"></div></section>
+ </div>
+</section>
+<section class="view" id="view-inventory"><div class="page-heading"><div><div class="eyebrow">YOUR BELONGINGS</div><h1>Inventory & Equipment</h1></div><span class="status-pill" id="itemCount">0 ITEMS</span></div><div class="content-grid"><section class="panel"><h2>Equipment</h2><div id="inventoryEquipment" class="equipment-grid large"></div></section><section class="panel"><h2>Backpack</h2><div id="inventoryItems" class="item-grid"></div></section></div></section>
+<section class="view" id="view-skills"><div class="page-heading"><div><div class="eyebrow">TRAIN AND IMPROVE</div><h1>Skills</h1></div></div><div class="skill-grid" id="skillGrid"></div></section>
+<section class="view" id="view-crafting"><div class="page-heading"><div><div class="eyebrow">MAKE YOUR OWN GEAR</div><h1>Crafting & Processing</h1></div></div><div class="recipe-list" id="recipeList"></div></section>
+<section class="view" id="view-quests"><div class="page-heading"><div><div class="eyebrow">FLOOR 1 · THE BURIED DUNGEON</div><h1>Objectives & Quests</h1></div></div><div class="quest-list" id="questList"></div></section>
+<section class="view" id="view-map"><div class="page-heading"><div><div class="eyebrow">FLOOR 1</div><h1>Dungeon Exploration</h1></div><span class="status-pill" id="mapExploration">18% EXPLORED</span></div><section class="panel full-map-panel"><div class="map-viewport expanded"><div class="dungeon-map" id="fullDungeonMap"></div></div><div class="map-controls"><button class="direction" data-move="up">▲</button><div><button class="direction" data-move="left">◀</button><button class="direction" data-move="down">▼</button><button class="direction" data-move="right">▶</button></div><span class="muted" id="fullMapStatus">Move one tile at a time.</span></div></section></section>
+<section class="view" id="view-party"><div class="page-heading"><div><div class="eyebrow">YOUR CREW</div><h1>Party</h1></div></div><div class="panel party-card"><div class="party-avatar">♙</div><div><h2 id="partyName">Albedo</h2><p id="partyRole">Soldier · Frontline specialist</p><span class="status-pill">ACTIVE CRAWLER</span></div></div><div class="panel recruit-panel"><h2>Recruitment</h2><p>Recruitment opportunities will appear as you discover safe rooms and meet survivors.</p><button class="dark-button" disabled>Recruitment unlocks through exploration</button></div></section>
+<section class="view" id="view-settings"><div class="page-heading"><div><div class="eyebrow">GAME OPTIONS</div><h1>Settings & Saves</h1></div></div><div class="panel settings-card"><h2>Save Management</h2><p>Your progress is saved locally on this device.</p><div class="button-row"><button class="gold-button" id="exportBtn">Export save</button><label class="dark-button file-label">Import save<input type="file" id="importFile" accept="application/json"></label></div><button class="danger-button" id="resetBtn">Reset game</button><p class="muted small">Export a backup before importing or resetting. This prototype stores progress in this browser.</p></div></section>
+</main>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-tab="character">♙<small>Hero</small></button><button data-tab="map">▦<small>Map</small></button><button data-tab="skills">♟<small>Skills</small></button><button data-tab="inventory">▤<small>Items</small></button><button data-tab="party">♧<small>Party</small></button><button data-tab="settings">⚙<small>More</small></button></nav>
+</div>
+<div class="toast" id="toast" role="status"></div><script src="js/legacy-game.js"></script>
+</body></html>
+
+

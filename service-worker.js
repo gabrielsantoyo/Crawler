@@ -1,1 +1,12 @@
-const CACHE='crawler-buried-dungeon-v0-1';const FILES=['./','./index.html','./style.css','./js/game.js','./manifest.webmanifest'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request))));
+const CACHE='crawler-dashboard-shell-v7';
+const FILES=['./','./index.html','./style.css','./dashboard.css','./js/data.js','./js/simulation.js','./js/map.js','./js/game.js',
+  './manifest.webmanifest','./legacy.html','./legacy.css','./js/legacy-game.js',
+  './assets/crawler-portrait.webp','./assets/stone-floor.webp','./assets/stone-wall.webp','./assets/crest.svg',
+  ...['tl','tr','bl','br'].map(x=>'./assets/corner-'+x+'.svg'),
+  ...['main-hand','offhand','helmet','chest','legs','gloves','boots','amulet','ring','food','fish','ore','bar','item','person']
+    .map(x=>'./assets/slots/'+x+'.svg')];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET')return;
+  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(cached=>cached||fetch(event.request)));
+});
