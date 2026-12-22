@@ -93,8 +93,8 @@
   <div class="map-stage"><canvas id="dungeonMap" width="1024" height="640" aria-label="Dungeon room map"></canvas><div class="map-markers" id="mapMarkers"></div></div>
   <div class="map-legend"><span><i class="legend-dot current"></i> Current room</span><span><i class="legend-dot foe"></i> Enemy</span><span><i class="legend-dot boss"></i> Boss</span><span><i class="legend-dot mini"></i> Mini-boss</span><span id="mapSelection"></span></div>
   <div class="encounter-strip">
-   <div class="enemy-emblem"><svg viewBox="0 0 160 110" aria-hidden="true"><use id="enemyArt" href="#rat"/></svg></div>
-   <div class="enemy-vitals"><div class="encounter-title"><h2 id="enemyName">Crypt rat</h2><span class="eyebrow">ENCOUNTER</span></div>
+   <div class="enemy-emblem"><button id="enemyPortraitButton" class="portrait-button" aria-label="Enlarge monster portrait" hidden><img id="enemyPortrait" alt=""></button><svg id="enemyFallback" viewBox="0 0 160 110" aria-hidden="true"><use id="enemyArt" href="#rat"/></svg></div>
+   <div class="enemy-vitals"><div class="encounter-title"><h2 id="enemyName">Crypt rat</h2><span class="eyebrow" id="encounterLabel">ENCOUNTER</span></div>
     <div class="vital-pair"><div><div class="meter-label"><span>HP</span><b id="enemyText"></b></div><div class="track hp"><i id="enemyBar"></i></div></div>
     <div><div class="meter-label"><span>MP</span><b id="enemyMpText"></b></div><div class="track mp"><i id="enemyMpBar"></i></div></div></div>
     <div class="meter-label"><span>Next attack</span><b id="enemySpeed"></b></div>
@@ -171,6 +171,7 @@
 <footer class="broadcast"><span class="host-icon">◈</span><div><small>VESPER · HOST</small><p id="hostLine">Broadcast ready.</p></div><button id="recapBtn" hidden>Recap</button></footer>
 </div>
 <div id="itemTooltip" class="item-tooltip" role="tooltip" hidden></div>
+<dialog id="portraitDialog" class="portrait-dialog"><form method="dialog"><button aria-label="Close portrait">Close ×</button></form><h2 id="portraitTitle"></h2><img id="portraitLarge" alt=""></dialog>
 <script src="js/data.js"></script><script src="js/simulation.js"></script><script src="js/map.js"></script><script src="js/game.js"></script>
 </body>
 </html>

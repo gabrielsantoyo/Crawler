@@ -87,6 +87,8 @@ test('map markers select an encounter without starting combat',()=>{
   const ui=boot(),markers=ui.ids.get('mapMarkers').children;
   assert.equal(markers.length,5);
   markers[1].onclick();assert.equal(ui.state().activity.type,'idle');
+  assert.equal(ui.ids.get('enemyPortrait').src,'assets/monsters/bone_watcher.webp');
+  assert.equal(ui.ids.get('encounterLabel').textContent,'PREVIEW');
   ui.ids.get('mapFight').onclick();
   assert.equal(ui.state().activity.type,'combat');
   assert.equal(ui.state().target.room,1);

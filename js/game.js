@@ -4,6 +4,7 @@
   let state,storageOK=true,lastTick=Date.now(),lastSave=lastTick,page='dungeon',inv='bag',progressTab='campaign';
   let skill='mining',shop='supplies',detail=null,invFilter=null,questFilter='active',questDetail=null,journalEntry=null,pending='',lastTarget='',recapVisible=false;
   const pages={},signatures={},spellCards={};
+  let displayedPortrait=null,displayedMonster='';
   try{
     const raw=JSON.parse(localStorage.getItem(KEY)||'null');
     state=sim.hydrate(raw);
@@ -196,12 +197,24 @@
     const level=Math.floor(['attack','strength','defence','hitpoints'].reduce((n,k)=>n+state.skills[k].level,0)/4);
     text('combatLevel','Combat level '+level);
     text('mpText',Math.floor(state.mp)+' / '+sim.MAX_MP);bar('mpBar',state.mp,sim.MAX_MP);
-    text('enemyName',m.name);$('enemyArt').setAttribute('href','#'+m.art);
-    text('enemyText',state.enemyHp+' / '+m.hp);bar('enemyBar',state.enemyHp,m.hp);
-    text('enemyMpText',state.enemyMp+' / '+m.mp);bar('enemyMpBar',state.enemyMp,m.mp);
+    const [pf,pr,pk]=pending.split(':'),selectedFloor=D.floors[+pf];
+    const preview=pending!==key&&selectedFloor&&['room','boss','mini'].includes(pk);
+    const shown=preview?D.monsters[pk==='boss'?selectedFloor.boss:pk==='mini'?selectedFloor.mini:selectedFloor.rooms[+pr]?.monster]||m:m;
+    const enemyHp=preview?shown.hp:state.enemyHp,enemyMp=preview?shown.mp:state.enemyMp;
+    text('enemyName',shown.name);text('encounterLabel',preview?'PREVIEW':'ENCOUNTER');
+    $('enemyArt').setAttribute('href','#'+shown.art);
+    displayedMonster=shown.name;
+    if(displayedPortrait!==shown.portrait){
+      displayedPortrait=shown.portrait;
+      if(displayedPortrait)$('enemyPortrait').src=displayedPortrait;
+    }
+    $('enemyPortraitButton').hidden=!shown.portrait;$('enemyFallback').style.display=shown.portrait?'none':'';
+    $('enemyPortraitButton').setAttribute('aria-label','Enlarge portrait of '+shown.name);
+    text('enemyText',enemyHp+' / '+shown.hp);bar('enemyBar',enemyHp,shown.hp);
+    text('enemyMpText',enemyMp+' / '+shown.mp);bar('enemyMpBar',enemyMp,shown.mp);
     const paused=state.activity.type!=='combat';
     updateTimer('player',state.timers.player,sim.speed(state),paused,resp);
-    updateTimer('enemy',state.timers.enemy,m.interval,paused,resp);
+    updateTimer('enemy',preview?shown.interval:state.timers.enemy,shown.interval,paused||!!preview,resp&&!preview);
     $('styleSelect').value=state.style;
     renderMap();dashboardPreviews();
   }
@@ -522,6 +535,11 @@
   $('fightBtn').onclick=fightSelected;$('mapFight').onclick=fightSelected;
   $('pauseBtn').onclick=()=>change(()=>sim.pause(state));
   $('globalPause').onclick=()=>change(()=>sim.pause(state));
+  $('enemyPortraitButton').onclick=()=>{
+    if(!displayedPortrait)return;
+    text('portraitTitle',displayedMonster);$('portraitLarge').src=displayedPortrait;
+    $('portraitLarge').alt=displayedMonster+' portrait';$('portraitDialog').showModal();
+  };
   $('styleSelect').onchange=e=>change(()=>{state.style=e.target.value;});
   $('skillSelect').replaceChildren(...D.skills.map(k=>{const o=document.createElement('option');o.value=k;o.textContent=title(k);return o;}));
   $('skillSelect').value=skill;$('skillSelect').onchange=e=>{skill=e.target.value;resetList('skill');renderPage();};

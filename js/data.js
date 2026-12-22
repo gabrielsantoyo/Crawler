@@ -53,9 +53,10 @@
     const roomNames=f===0?['Crypt Gallery','Bone Passage','Lantern Vault']:[name,prefix+' Passage',prefix+' Vault'];
     const roomIds=[];
     const monsterNames=[a,b,c,boss,mini],arts=['rat','sentry','wisp','warden','warden'];
+    const portraits=['crypt_rat','bone_watcher','lantern_wisp','bell_warden','the_knell'];
     for(let j=0;j<5;j++){
       const id='f'+f+'m'+j;
-      monsters[id]={id,name:monsterNames[j],art:arts[j],hp:j===3?105+f*65:j===4?70+f*40:32+f*22+j*7,
+      monsters[id]={id,name:monsterNames[j],art:arts[j],portrait:f===0?'assets/monsters/'+portraits[j]+'.webp':null,hp:j===3?105+f*65:j===4?70+f*40:32+f*22+j*7,
         attack:8+f*3+j,defence:4+f*3+j,maxHit:5+f*2+(j===3?4:j===4?2:j),
         interval:[2.4,2.8,1.65,2.2,1.9][j],mp:j>=2?24+f*8:0,spellCost:j>=2?8:0,spellBonus:j>=2?3+f:0,
         gold:[8,14,17,45,28][j]*(f+1),xp:[24,34,40,80,55][j]+f*16,
